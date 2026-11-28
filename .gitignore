@@ -1,0 +1,30 @@
+# Dependencies
+node_modules/
+
+# Vercel local directory
+.vercel
+
+# Environment variables
+.env
+.env.local
+.env.*.local
+
+# OS metadata
+.DS_Store
+Thumbs.db
+
+# Editors & IDEs
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# Logs
+*.log
+npm-debug.log*
+
+# Note: config.js is intentionally NOT ignored because this is a zero-build
+# static site that loads config.js directly in the browser. EmailJS Service ID,
+# Template ID, and Public Key are client-side identifiers — restrict allowed
+# domains in your EmailJS dashboard (Account -> Security) instead.

@@ -1,0 +1,11 @@
+{
+  "name": "clinic-slot-booking-prototype",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Serverless/static frontend prototype for a single-doctor clinic slot booking system.",
+  "type": "module",
+  "scripts": {
+    "dev": "node server.mjs",
+    "start": "node server.mjs"
+  }
+}

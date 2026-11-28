@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Clinic Slot Booking</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./css/styles.css" />
+    <!-- EmailJS Browser SDK for client-side confirmation emails -->
+    <script
+      defer
+      src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"
+    ></script>
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="container topbar-inner">
+        <button
+          type="button"
+          class="brand-mark"
+          id="brand-home-btn"
+          aria-label="Return to clinic home page"
+        >
+          <span class="brand-icon" aria-hidden="true">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 5v14M5 12h14" />
+            </svg>
+          </span>
+          <span class="brand-text">
+            <span class="brand-name" data-clinic-name>XYZ Clinic</span>
+            <span class="brand-sub">Online Slot Booking</span>
+          </span>
+        </button>
+
+        <nav class="topbar-actions" id="topbar-actions" aria-label="Primary actions"></nav>
+      </div>
+    </header>
+
+    <main class="main-content">
+      <div class="container" id="app-root" aria-live="polite"></div>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container footer-inner">
+        <span>
+          <strong data-clinic-name>XYZ Clinic</strong> &middot;
+          <span id="footer-hours"></span>
+        </span>
+        <span>Frontend Prototype &middot; Client-Side Demo Mode</span>
+      </div>
+    </footer>
+
+    <!-- Native <dialog> Mock Payment Gateway Modal -->
+    <dialog
+      id="payment-modal"
+      class="payment-dialog"
+      aria-labelledby="payment-modal-title"
+    >
+      <div class="modal-header">
+        <div>
+          <h2 id="payment-modal-title">Mock Payment Checkout</h2>
+          <p id="payment-modal-subtitle">Simulated Gateway &middot; Demo Prototype</p>
+        </div>
+        <button
+          type="button"
+          class="modal-close-btn"
+          id="payment-modal-close"
+          aria-label="Close payment modal"
+        >
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+            <path d="M18 6 6 18M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+
+      <div class="modal-amount-bar">
+        <div class="modal-amount-info" id="payment-summary-text"></div>
+        <div class="modal-amount-value tabular" id="payment-amount-display"></div>
+      </div>
+
+      <div class="modal-body" id="payment-form-container">
+        <div class="tab-bar" role="tablist" aria-label="Payment method">
+          <button
+            type="button"
+            class="tab-btn active"
+            id="tab-upi"
+            role="tab"
+            aria-selected="true"
+            aria-controls="panel-upi"
+            data-pay-tab="UPI"
+          >
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="5" y="2" width="14" height="20" rx="2" />
+              <path d="M12 18h.01" />
+            </svg>
+            UPI
+          </button>
+          <button
+            type="button"
+            class="tab-btn"
+            id="tab-card"
+            role="tab"
+            aria-selected="false"
+            aria-controls="panel-card"
+            data-pay-tab="Card"
+          >
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="2" y="5" width="20" height="14" rx="2" />
+              <path d="M2 10h20" />
+            </svg>
+            Card
+          </button>
+        </div>
+
+        <div class="demo-fill-row">
+          <span class="badge badge-amber">Demo Mode — No Real Charge</span>
+          <button type="button" class="btn btn-soft btn-sm" id="fill-demo-btn">
+            Fill Demo Details
+          </button>
+        </div>
+
+        <form id="payment-form" class="form-stack" novalidate>
+          <!-- UPI Panel -->
+          <div id="panel-upi" role="tabpanel" aria-labelledby="tab-upi">
+            <div class="field">
+              <label for="upi-id-input">UPI ID / VPA</label>
+              <input
+                type="text"
+                id="upi-id-input"
+                class="input"
+                placeholder="yourname@okaxis"
+                autocomplete="off"
+              />
+              <span class="field-hint">Enter any UPI handle or tap a quick demo app below.</span>
+              <div class="upi-app-pills">
+                <button type="button" class="upi-pill" data-upi-suffix="@okaxis">GPay (@okaxis)</button>
+                <button type="button" class="upi-pill" data-upi-suffix="@ybl">PhonePe (@ybl)</button>
+                <button type="button" class="upi-pill" data-upi-suffix="@paytm">Paytm (@paytm)</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Card Panel -->
+          <div id="panel-card" role="tabpanel" aria-labelledby="tab-card" class="hidden">
+            <div class="form-stack">
+              <div class="field">
+                <label for="card-number-input">Card Number</label>
+                <input
+                  type="text"
+                  id="card-number-input"
+                  class="input tabular"
+                  inputmode="numeric"
+                  maxlength="19"
+                  placeholder="4532 8910 2345 6789"
+                  autocomplete="off"
+                />
+              </div>
+              <div class="card-row-2">
+                <div class="field">
+                  <label for="card-expiry-input">Expiry (MM/YY)</label>
+                  <input
+                    type="text"
+                    id="card-expiry-input"
+                    class="input tabular"
+                    inputmode="numeric"
+                    maxlength="5"
+                    placeholder="08/29"
+                    autocomplete="off"
+                  />
+                </div>
+                <div class="field">
+                  <label for="card-cvv-input">CVV</label>
+                  <input
+                    type="password"
+                    id="card-cvv-input"
+                    class="input tabular"
+                    inputmode="numeric"
+                    maxlength="4"
+                    placeholder="427"
+                    autocomplete="off"
+                  />
+                </div>
+              </div>
+              <div class="field">
+                <label for="card-name-input">Cardholder Name</label>
+                <input
+                  type="text"
+                  id="card-name-input"
+                  class="input"
+                  placeholder="Name on card"
+                  autocomplete="off"
+                />
+              </div>
+            </div>
+          </div>
+
+          <div id="payment-form-error" class="field-error hidden" role="alert"></div>
+
+          <button type="submit" class="btn btn-primary btn-lg btn-full" id="pay-now-btn">
+            Pay Now
+          </button>
+
+          <div class="secure-note">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <rect x="3" y="11" width="18" height="11" rx="2" />
+              <path d="M7 11V7a5 5 0 0 1 10 0v4" />
+            </svg>
+            Simulated 256-bit Encrypted Checkout (No real payment processed)
+          </div>
+        </form>
+      </div>
+
+      <!-- Simulated 1.5s Processing State -->
+      <div class="modal-processing hidden" id="payment-processing-container" role="status" aria-live="polite">
+        <div class="spinner" aria-hidden="true"></div>
+        <div>
+          <strong style="display:block;font-size:1.05rem;margin-bottom:4px;">Processing Payment...</strong>
+          <span style="font-size:0.86rem;color:var(--ink-muted);">
+            Verifying transaction with simulated payment gateway
+          </span>
+        </div>
+      </div>
+    </dialog>
+
+    <script type="module" src="./js/app.js"></script>
+  </body>
+</html>

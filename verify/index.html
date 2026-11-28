@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Verify Booking Receipt</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="../css/styles.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="container topbar-inner">
+        <a href="../" class="brand-mark" id="verify-home-link">
+          <span class="brand-icon" aria-hidden="true">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 5v14M5 12h14" />
+            </svg>
+          </span>
+          <span class="brand-text">
+            <span class="brand-name" data-clinic-name>XYZ Clinic</span>
+            <span class="brand-sub">Receipt Verification Portal</span>
+          </span>
+        </a>
+
+        <div class="topbar-actions">
+          <a href="../" class="btn btn-secondary btn-sm" id="verify-back-btn">
+            Back to Clinic
+          </a>
+        </div>
+      </div>
+    </header>
+
+    <main class="main-content">
+      <div class="container verify-shell" id="verify-root" aria-live="polite"></div>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container footer-inner">
+        <span>
+          <strong data-clinic-name>XYZ Clinic</strong> &middot; Stateless Digital Pass Verification
+        </span>
+        <span>Frontend Prototype</span>
+      </div>
+    </footer>
+
+    <script type="module" src="../js/verify-page.js"></script>
+  </body>
+</html>
