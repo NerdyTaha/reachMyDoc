@@ -7,15 +7,15 @@
  * admin dashboard, emails, and verification pass.
  */
 
-export const CLINIC_NAME = "XYZ Clinic";
+export const CLINIC_NAME = "Skin acea Clinic";
 
 export const CLINIC_CONFIG = {
   clinicName: CLINIC_NAME,
   tagline: "Trusted single-doctor care with instant online slot booking.",
-  doctorName: "Dr. Ananya Sharma",
-  doctorCredentials: "BDS, MDS • Lead Specialist",
-  clinicAddress: "24 Wellness Avenue, Indiranagar, Bengaluru",
-  clinicPhone: "+91 98765 43210",
+  doctorName: "Dr. Rohan Rajurkar",
+  doctorCredentials: "MBBS • Lead Specialist",
+  clinicAddress: "24 Wellness Avenue, Nashik.",
+  clinicPhone: "+91 98765 x93e3",
   clinicHoursLabel: "Mon – Sat • 10:00 AM – 6:00 PM",
   currencySymbol: "₹",
   currencyCode: "INR",
